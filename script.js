@@ -8,6 +8,7 @@ const translations = {
     heroCopy:
       "Elige tu carrera, completa la distancia a tu ritmo y recibe una medalla para recordar tu logro.",
     primaryCta: "Inscribirme ahora",
+    messengerCta: "Mensaje",
     facebookCta: "Ver Facebook",
     stepOneTitle: "Regístrate",
     stepOneCopy: "Completa el formulario oficial y aparta tu lugar en la próxima carrera virtual.",
@@ -45,6 +46,7 @@ const translations = {
     heroCopy:
       "Choose your run, complete the distance at your pace, and receive a medal that marks the achievement.",
     primaryCta: "Sign up now",
+    messengerCta: "Message",
     facebookCta: "View Facebook",
     stepOneTitle: "Register",
     stepOneCopy: "Complete the official form and reserve your spot in the next virtual run.",

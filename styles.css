@@ -190,6 +190,12 @@ h2 {
   box-shadow: 0 12px 24px rgba(214, 16, 39, 0.28);
 }
 
+.button--messenger {
+  background: #0866ff;
+  color: var(--white);
+  box-shadow: 0 12px 24px rgba(8, 102, 255, 0.24);
+}
+
 .button--ghost {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.38);
