@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Inscripción para la carrera virtual Sonorense 5K de V-Runner Club."
+    />
+    <meta name="theme-color" content="#071329" />
+    <meta property="og:title" content="Sonorense 5K | V-Runner Club" />
+    <meta
+      property="og:description"
+      content="Completa tu inscripción a la carrera virtual Sonorense 5K y sube tu comprobante de pago."
+    />
+    <meta property="og:image" content="assets/sonorense-5k-medal.jpg" />
+    <title>Sonorense 5K | V-Runner Club</title>
+    <link rel="icon" href="assets/logo.jpg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="registration-page">
+    <header class="site-header" aria-label="V-Runner Club">
+      <a class="brand" href="index.html" aria-label="V-Runner Club">
+        <img src="assets/logo.jpg" alt="V-Runner Club" />
+        <span>V-Runner Club</span>
+      </a>
+
+      <button class="language-toggle" type="button" aria-label="Switch to English" data-language-toggle>
+        <span aria-hidden="true">🇺🇸</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="registration-hero">
+        <div class="registration-hero__content">
+          <a class="back-link" href="index.html#signup" data-i18n="backLink">Carreras disponibles</a>
+          <p class="eyebrow" data-i18n="signupEyebrow">Registro de carrera</p>
+          <h1 data-i18n="title">Sonorense 5K</h1>
+          <p class="hero__copy" data-i18n="intro">
+            Completa tus datos y sube tu comprobante de pago. Al enviar tu registro, lo agregaremos a la hoja de inscripciones de V-Runner Club.
+          </p>
+        </div>
+        <img
+          class="registration-hero__image"
+          src="assets/sonorense-5k-medal.jpg"
+          alt="Medalla Orgullo Sonorense 2026"
+          data-i18n-alt="medalAlt"
+        />
+      </section>
+
+      <section class="registration-layout" aria-label="Formulario de inscripción">
+        <div class="race-summary">
+          <p class="eyebrow" data-i18n="raceLabel">Carrera seleccionada</p>
+          <h2 data-i18n="raceName">Orgullo Sonorense 5K 2026</h2>
+          <p data-i18n="raceSummary">
+            Carrera virtual de 5K con medalla conmemorativa. Corre donde estés y registra tus datos para apartar tu lugar.
+          </p>
+        </div>
+
+        <form class="registration-form" data-registration-form>
+          <input type="hidden" name="race" value="Orgullo Sonorense 5K 2026" />
+          <input class="screen-reader-only" type="text" name="website" tabindex="-1" autocomplete="off" />
+
+          <div class="form-grid">
+            <label class="field">
+              <span data-i18n="fullName">Nombre completo</span>
+              <input name="fullName" type="text" autocomplete="name" required />
+            </label>
+
+            <label class="field">
+              <span data-i18n="age">Edad</span>
+              <input name="age" type="number" min="1" max="120" inputmode="numeric" />
+            </label>
+
+            <label class="field">
+              <span data-i18n="cityState">Ciudad/Estado</span>
+              <input name="cityState" type="text" autocomplete="address-level2" />
+            </label>
+
+            <label class="field">
+              <span data-i18n="email">Correo electrónico</span>
+              <input name="email" type="email" autocomplete="email" required />
+            </label>
+
+            <label class="field">
+              <span data-i18n="phone">Teléfono</span>
+              <input name="phone" type="tel" autocomplete="tel" />
+            </label>
+
+            <label class="field field--full">
+              <span data-i18n="address">Dirección completa para envío de la medalla</span>
+              <textarea name="address" rows="4" autocomplete="street-address" required></textarea>
+            </label>
+
+            <label class="field field--full proof-field">
+              <span data-i18n="paymentProof">Sube tu comprobante de pago</span>
+              <input name="paymentProof" type="file" accept="image/*" required />
+              <small data-i18n="paymentHelp">Imagen JPG, PNG o HEIC. Tamaño máximo recomendado: 8 MB.</small>
+            </label>
+          </div>
+
+          <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+
+          <button class="button button--primary" type="submit" data-submit-button data-i18n="submit">
+            Enviar inscripción
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p data-i18n="footer">V-Runner Club · Virtual Running Events</p>
+    </footer>
+
+    <script src="signup.js"></script>
+  </body>
+</html>
