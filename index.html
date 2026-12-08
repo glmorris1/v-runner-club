@@ -120,6 +120,7 @@
               <p class="race-card__status" data-i18n="raceStatus0">Próximamente</p>
               <h3>Hogwarts Run</h3>
               <p data-i18n="raceCopy0">Carrera virtual con medalla de colección. Fecha, distancia, precio e inscripción por anunciar.</p>
+              <a class="button button--primary" href="?race=hogwarts-registration" data-i18n="hogwartsRegister">Inscribirme</a>
             </div>
           </article>
 
@@ -191,6 +192,17 @@
         <a class="race-detail__preview" href="https://www.facebook.com/stories/4821759934776190/?source=profile_highlight" aria-label="Orgullo Sonorense 5K · Facebook"><img class="race-card__image" src="assets/sonorense-5k-medal.jpg" alt="Orgullo Sonorense 5K"></a>
         <a class="button button--primary" href="https://www.facebook.com/stories/4821759934776190/?source=profile_highlight" data-i18n="facebookGallery">Ver historias en Facebook</a>
         
+      </section>
+      <section class="race-detail" id="hogwarts-registration" hidden>
+        <a href="./#signup" data-i18n="backToRaces">Volver a las carreras</a>
+        <h1>Hogwarts Run</h1>
+        <p data-i18n="hogwartsIntro">Envía tu solicitud por correo. El club te confirmará los detalles y los pasos para inscribirte.</p>
+        <form class="registration-form" id="hogwarts-form">
+          <label class="field"><span data-i18n="hogwartsName">Nombre completo</span><input name="name" autocomplete="name" required></label>
+          <label class="field"><span data-i18n="hogwartsEmail">Correo electrónico</span><input name="email" type="email" autocomplete="email" required></label>
+          <button class="button button--primary" type="submit" data-i18n="hogwartsSend">Abrir correo para enviar solicitud</button>
+        </form>
+        <p><a href="mailto:vrunnerclub@gmail.com">vrunnerclub@gmail.com</a></p>
       </section>
     </main>
 
@@ -327,6 +339,18 @@ if (raceDetail) {
   const player = raceDetail.querySelector("iframe[data-src]");
   if (player) player.src = player.dataset.src;
 }
+
+Object.assign(translations.es, {hogwartsRegister: "Inscribirme", hogwartsIntro: "Envía tu solicitud por correo. El club te confirmará los detalles y los pasos para inscribirte.", hogwartsName: "Nombre completo", hogwartsEmail: "Correo electrónico", hogwartsSend: "Abrir correo para enviar solicitud"});
+Object.assign(translations.en, {hogwartsRegister: "Register", hogwartsIntro: "Send your registration request by email. The club will confirm the event details and how to complete registration.", hogwartsName: "Full name", hogwartsEmail: "Email address", hogwartsSend: "Open email to send request"});
+
+document.getElementById("hogwarts-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const fields = new FormData(event.currentTarget);
+  const copy = translations[document.documentElement.lang] || translations.es;
+  const subject = encodeURIComponent("Hogwarts Run | V-Runner Club");
+  const body = encodeURIComponent(copy.hogwartsName + ": " + fields.get("name") + "\n" + copy.hogwartsEmail + ": " + fields.get("email"));
+  window.location.href = "mailto:vrunnerclub@gmail.com?subject=" + subject + "&body=" + body;
+});
 
 const toggle = document.querySelector("[data-language-toggle]");
 const nodes = document.querySelectorAll("[data-i18n]");
