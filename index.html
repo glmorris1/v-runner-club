@@ -17,6 +17,10 @@
     <title>V-Runner Club</title>
     <link rel="icon" href="assets/logo.jpg" />
     <link rel="stylesheet" href="styles.css" />
+    <style>
+      .race-card--gallery { position: relative; }
+      .race-card--gallery a[data-i18n="racePhotos"]::after { position: absolute; inset: 0; content: ""; }
+    </style>
   </head>
   <body>
     <header class="site-header" aria-label="V-Runner Club">
@@ -107,7 +111,7 @@
             </div>
           </article>
 
-          <article class="race-card">
+          <article class="race-card race-card--gallery">
             <div class="race-card__placeholder" aria-hidden="true"><span>5K</span></div>
             <div class="race-card__body">
               <p class="race-card__status" data-i18n="raceStatus1">3–7 dic 2026</p>
@@ -127,7 +131,7 @@
             </div>
           </article>
 
-          <article class="race-card">
+          <article class="race-card race-card--gallery">
             <img class="race-card__image" src="assets/sonorense-5k-medal.jpg" alt="Orgullo Sonorense 5K">
             <div class="race-card__body">
               <p class="race-card__status" data-i18n="raceStatus3">Completada · 25–31 ago 2026 · Agotada</p>
