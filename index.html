@@ -203,6 +203,7 @@
           <button class="button button--primary" type="submit" data-i18n="hogwartsSend">Abrir correo para enviar solicitud</button>
         </form>
         <p><a href="mailto:vrunnerclub@gmail.com">vrunnerclub@gmail.com</a></p>
+        <a class="button button--messenger" href="https://m.me/61551408457496" target="_blank" rel="noopener noreferrer" data-i18n="hogwartsMessenger">Enviar mensaje al club por Messenger</a>
       </section>
     </main>
 
@@ -351,6 +352,9 @@ document.getElementById("hogwarts-form").addEventListener("submit", (event) => {
   const body = encodeURIComponent(copy.hogwartsName + ": " + fields.get("name") + "\n" + copy.hogwartsEmail + ": " + fields.get("email"));
   window.location.href = "mailto:vrunnerclub@gmail.com?subject=" + subject + "&body=" + body;
 });
+
+translations.es.hogwartsMessenger = "Enviar mensaje al club por Messenger";
+translations.en.hogwartsMessenger = "Message the club on Messenger";
 
 const toggle = document.querySelector("[data-language-toggle]");
 const nodes = document.querySelectorAll("[data-i18n]");
