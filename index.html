@@ -72,6 +72,10 @@
       .house-card > span { font-size: 1.5rem; }
       .house-option input:checked + .house-card { border-color: #ffe1a4; box-shadow: inset 0 0 0 1px #ffe1a4; }
       .house-option input:focus-visible + .house-card { outline: 2px solid white; outline-offset: 3px; }
+      @media (max-width: 600px) {
+        .house-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .house-option:last-child { grid-column: 1 / -1; justify-self: center; width: calc((100% - 10px) / 2); }
+      }
     </style>
   </head>
   <body>
@@ -222,7 +226,7 @@ mn6fqH2a7uvEXlDWdSnku7wxH5Emk4EQzj93AgWKP0RRXE6HaWStpGl6VHjQbK2tL2MH5SbK2V4dFhcd
           <label class="field"><span data-i18n="hogwartsName">Nombre completo</span><input name="name" autocomplete="name" required></label>
           <label class="field"><span data-i18n="hogwartsEmail">Correo electrónico</span><input name="email" type="email" autocomplete="email" required></label>
 <fieldset class="house-picker">
-            <legend data-i18n="hogwartsHouse">Elige tu casa o selecciona Muggle</legend>
+            <legend data-i18n="hogwartsHouse">Elige tu casa</legend>
             <div class="house-options">
               <label class="house-option" style="--house-color:#8c2935">
                 <input type="radio" name="house" value="Gryffindor" required>
@@ -442,8 +446,8 @@ if (raceId === "hogwarts-registration") {
   document.head.append(soundtrackScript);
 }
 
-Object.assign(translations.es, {hogwartsHouse: "Elige tu casa o selecciona Muggle", hogwartsHouseEmail: "Casa"});
-Object.assign(translations.en, {hogwartsHouse: "Choose your house or select Muggle", hogwartsHouseEmail: "House"});
+Object.assign(translations.es, {hogwartsHouse: "Elige tu casa", hogwartsHouseEmail: "Casa"});
+Object.assign(translations.en, {hogwartsHouse: "Choose your house", hogwartsHouseEmail: "House"});
 
 const toggle = document.querySelector("[data-language-toggle]");
 const nodes = document.querySelectorAll("[data-i18n]");
