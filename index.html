@@ -76,14 +76,6 @@
         .house-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .house-option:last-child { grid-column: 1 / -1; justify-self: center; width: calc((100% - 10px) / 2); }
       }
-      .house-picker { position: relative; }
-      .house-options { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 12px calc(50% - 64px); gap: 16px; scrollbar-width: none; }
-      .house-option, .house-option:last-child { flex: 0 0 128px; width: 128px; scroll-snap-align: center; }
-      .house-card { min-height: 105px; transform: perspective(500px) rotateY(var(--tilt, 0deg)) scale(var(--card-scale, 1)); transition: transform .16s ease-out; }
-      .house-nav { position: absolute; z-index: 2; top: 46px; width: 40px; height: 42px; border: 1px solid #dccaa9; border-radius: 50%; background: #11172d; color: white; font: 28px/1 system-ui; cursor: pointer; }
-      .house-prev { left: 0; }
-      .house-next { right: 0; }
-      @media (prefers-reduced-motion: reduce) { .house-card { transform: none; transition: none; } }
     </style>
   </head>
   <body>
@@ -235,8 +227,6 @@ mn6fqH2a7uvEXlDWdSnku7wxH5Emk4EQzj93AgWKP0RRXE6HaWStpGl6VHjQbK2tL2MH5SbK2V4dFhcd
           <label class="field"><span data-i18n="hogwartsEmail">Correo electrónico</span><input name="email" type="email" autocomplete="email" required></label>
 <fieldset class="house-picker">
             <legend data-i18n="hogwartsHouse">Elige tu casa</legend>
-            <button class="house-nav house-prev" type="button" aria-label="Casa anterior">‹</button>
-            <button class="house-nav house-next" type="button" aria-label="Casa siguiente">›</button>
             <div class="house-options">
               <label class="house-option" style="--house-color:#8c2935">
                 <input type="radio" name="house" value="Gryffindor" required>
@@ -459,33 +449,6 @@ if (raceId === "hogwarts-registration") {
 Object.assign(translations.es, {hogwartsHouse: "Elige tu casa", hogwartsHouseEmail: "Casa"});
 Object.assign(translations.en, {hogwartsHouse: "Choose your house", hogwartsHouseEmail: "House"});
 
-const houseRail = document.querySelector(".house-options");
-const houseCards = [...houseRail.querySelectorAll(".house-option")];
-const houseControls = [document.querySelector(".house-prev"), document.querySelector(".house-next")];
-const reduceHouseMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-function drawHouseDial() {
-  if (!houseRail.clientWidth) return;
-  const center = houseRail.scrollLeft + houseRail.clientWidth / 2;
-  houseCards.forEach(card => {
-    const distance = (card.offsetLeft + card.offsetWidth / 2 - houseRail.offsetLeft - center) / 144;
-    card.style.setProperty("--tilt", Math.max(-40, Math.min(40, distance * -26)) + "deg");
-    card.style.setProperty("--card-scale", String(Math.max(.84, 1 - Math.abs(distance) * .09)));
-  });
-}
-function centerHouse(card) {
-  const left = card.offsetLeft + card.offsetWidth / 2 - houseRail.offsetLeft - houseRail.clientWidth / 2;
-  houseRail.scrollTo({left, behavior: reduceHouseMotion.matches ? "auto" : "smooth"});
-}
-houseControls.forEach((button, i) => button.addEventListener("click", () => {
-  const step = i === 0 ? -1 : 1;
-  const current = Math.round(houseRail.scrollLeft / (houseCards[0].offsetWidth + 16));
-  centerHouse(houseCards[(current + step + houseCards.length) % houseCards.length]);
-}));
-houseRail.addEventListener("scroll", drawHouseDial, {passive: true});
-houseRail.addEventListener("change", (event) => centerHouse(event.target.closest(".house-option")));
-window.addEventListener("resize", drawHouseDial);
-drawHouseDial();
-
 const toggle = document.querySelector("[data-language-toggle]");
 const nodes = document.querySelectorAll("[data-i18n]");
 const altNodes = document.querySelectorAll("[data-i18n-alt]");
@@ -496,8 +459,6 @@ function updateMusicLabel(language) {
 }
 
 function applyLanguage(language) {
-  houseControls[0].setAttribute("aria-label", language === "en" ? "Previous house" : "Casa anterior");
-  houseControls[1].setAttribute("aria-label", language === "en" ? "Next house" : "Casa siguiente");
   updateMusicLabel(language);
   const copy = translations[language];
   document.documentElement.lang = language;
