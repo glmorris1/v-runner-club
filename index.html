@@ -20,6 +20,8 @@
     <style>
       .race-card--gallery { position: relative; }
       .race-card--gallery a[data-i18n="racePhotos"]::after { position: absolute; inset: 0; content: ""; }
+      .home-video { display: grid; justify-items: center; gap: 12px; padding: 16px; }
+      .home-video iframe { width: min(100%, 340px); aspect-ratio: 9 / 16; border: 0; border-radius: 8px; background: #071329; }
     </style>
   </head>
   <body>
@@ -35,6 +37,10 @@
     </header>
 
     <main id="top">
+      <div class="home-video">
+        <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1682538066915631%2F&amp;show_text=false&amp;width=360" title="V-Runner Club · Facebook Reel" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <a class="button button--ghost" href="https://www.facebook.com/reel/1682538066915631/" data-i18n="videoLink">Ver video en Facebook</a>
+      </div>
       <section class="hero">
         <div class="hero__content">
           <img class="hero__logo" src="assets/logo.jpg" alt="V-Runner Club" />
@@ -263,6 +269,9 @@ if (Date.now() >= Date.parse("2026-12-08T00:00:00-07:00")) {
   translations.es.raceStatus1 = "Completada · " + translations.es.raceStatus1;
   translations.en.raceStatus1 = "Completed · " + translations.en.raceStatus1;
 }
+
+translations.es.videoLink = "Ver video en Facebook";
+translations.en.videoLink = "Watch on Facebook";
 
 const toggle = document.querySelector("[data-language-toggle]");
 const nodes = document.querySelectorAll("[data-i18n]");
