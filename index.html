@@ -63,6 +63,15 @@
       .hogwarts-sound { min-width: 48px; min-height: 48px; padding: 0; vertical-align: middle; }
       .hogwarts-sound .sound-slash, .hogwarts-sound[aria-pressed="true"] .sound-waves { display: none; }
       .hogwarts-sound[aria-pressed="true"] .sound-slash { display: initial; }
+      .house-picker { border: 0; padding: 0; margin: 20px 0; }
+      .house-picker legend { padding: 0 0 12px; font-weight: 700; }
+      .house-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; }
+      .house-option { display: block; position: relative; cursor: pointer; }
+      .house-option input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+      .house-card { display: grid; gap: 4px; place-items: center; padding: 12px 4px; border: 2px solid transparent; border-radius: 8px; background: var(--house-color); color: white; font-size: .83rem; font-weight: 700; }
+      .house-card > span { font-size: 1.5rem; }
+      .house-option input:checked + .house-card { border-color: #ffe1a4; box-shadow: inset 0 0 0 1px #ffe1a4; }
+      .house-option input:focus-visible + .house-card { outline: 2px solid white; outline-offset: 3px; }
     </style>
   </head>
   <body>
@@ -212,6 +221,31 @@ mn6fqH2a7uvEXlDWdSnku7wxH5Emk4EQzj93AgWKP0RRXE6HaWStpGl6VHjQbK2tL2MH5SbK2V4dFhcd
         <form class="registration-form" id="hogwarts-form">
           <label class="field"><span data-i18n="hogwartsName">Nombre completo</span><input name="name" autocomplete="name" required></label>
           <label class="field"><span data-i18n="hogwartsEmail">Correo electrónico</span><input name="email" type="email" autocomplete="email" required></label>
+<fieldset class="house-picker">
+            <legend data-i18n="hogwartsHouse">Elige tu casa o selecciona Muggle</legend>
+            <div class="house-options">
+              <label class="house-option" style="--house-color:#8c2935">
+                <input type="radio" name="house" value="Gryffindor" required>
+                <span class="house-card"><span aria-hidden="true">🦁</span>Gryffindor</span>
+              </label>
+              <label class="house-option" style="--house-color:#785513">
+                <input type="radio" name="house" value="Hufflepuff" required>
+                <span class="house-card"><span aria-hidden="true">🦡</span>Hufflepuff</span>
+              </label>
+              <label class="house-option" style="--house-color:#294775">
+                <input type="radio" name="house" value="Ravenclaw" required>
+                <span class="house-card"><span aria-hidden="true">🦅</span>Ravenclaw</span>
+              </label>
+              <label class="house-option" style="--house-color:#235746">
+                <input type="radio" name="house" value="Slytherin" required>
+                <span class="house-card"><span aria-hidden="true">🐍</span>Slytherin</span>
+              </label>
+              <label class="house-option" style="--house-color:#49435d">
+                <input type="radio" name="house" value="Muggle" required>
+                <span class="house-card"><span aria-hidden="true">✨</span>Muggle</span>
+              </label>
+            </div>
+          </fieldset>
           <button class="button button--primary" type="submit" data-i18n="hogwartsRegister" aria-describedby="hogwarts-email-note">Inscribirme</button>
           <p id="hogwarts-email-note" data-i18n="hogwartsSend">Se abrirá tu aplicación de correo con la solicitud lista para enviar.</p>
         </form>
@@ -363,7 +397,7 @@ document.getElementById("hogwarts-form").addEventListener("submit", (event) => {
   const fields = new FormData(event.currentTarget);
   const copy = translations[document.documentElement.lang] || translations.es;
   const subject = encodeURIComponent("Hogwarts Run | V-Runner Club");
-  const body = encodeURIComponent(copy.hogwartsName + ": " + fields.get("name") + "\n" + copy.hogwartsEmail + ": " + fields.get("email"));
+  const body = encodeURIComponent(copy.hogwartsName + ": " + fields.get("name") + "\n" + copy.hogwartsEmail + ": " + fields.get("email") + "\n" + copy.hogwartsHouseEmail + ": " + fields.get("house"));
   window.location.href = "mailto:vrunnerclub@gmail.com?subject=" + subject + "&body=" + body;
 });
 
@@ -407,6 +441,9 @@ if (raceId === "hogwarts-registration") {
   };
   document.head.append(soundtrackScript);
 }
+
+Object.assign(translations.es, {hogwartsHouse: "Elige tu casa o selecciona Muggle", hogwartsHouseEmail: "Casa"});
+Object.assign(translations.en, {hogwartsHouse: "Choose your house or select Muggle", hogwartsHouseEmail: "House"});
 
 const toggle = document.querySelector("[data-language-toggle]");
 const nodes = document.querySelectorAll("[data-i18n]");
